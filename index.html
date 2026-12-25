@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f7f0">
+  <title>Yuki Shirai — Genetic Apex</title>
+  <style>
+    :root {
+      --green: #173f32;
+      --green-2: #285b48;
+      --mint: #e7eee5;
+      --paper: #f7f8f2;
+      --white: #fff;
+      --gold: #b99a52;
+      --ink: #18251f;
+      --muted: #68756d;
+      --line: rgba(23, 63, 50, .16);
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: Arial, Helvetica, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 10%, rgba(185,154,82,.10), transparent 22rem),
+        radial-gradient(circle at 92% 34%, rgba(40,91,72,.09), transparent 26rem),
+        var(--paper);
+      font-family: var(--sans);
+    }
+    a { color: inherit; text-decoration: none; }
+    .topline {
+      height: 5px;
+      background: linear-gradient(90deg, var(--green), var(--gold), var(--green-2));
+    }
+    header {
+      min-height: 90vh;
+      color: var(--white);
+      background:
+        linear-gradient(115deg, rgba(10,35,27,.96), rgba(23,63,50,.90)),
+        radial-gradient(circle at 75% 25%, #6b8a69, transparent 35%);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    header::before, header::after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(218,194,132,.25);
+      border-radius: 50%;
+      width: 34rem; height: 34rem;
+      right: -9rem; top: 8rem;
+      box-shadow: 0 0 0 35px rgba(218,194,132,.035), 0 0 0 80px rgba(218,194,132,.025);
+      pointer-events: none;
+    }
+    header::after {
+      width: 17rem; height: 17rem;
+      right: 4rem; top: 16rem;
+      border-color: rgba(255,255,255,.13);
+      box-shadow: none;
+    }
+    nav {
+      position: relative; z-index: 2;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 25px clamp(22px, 6vw, 88px);
+      border-bottom: 1px solid rgba(255,255,255,.14);
+    }
+    .brand {
+      letter-spacing: .22em; font-size: .75rem; font-weight: 700;
+      color: #e4d3a4;
+    }
+    .navlinks { display: flex; gap: 25px; flex-wrap: wrap; }
+    .navlinks a {
+      color: rgba(255,255,255,.8); font-size: .72rem;
+      letter-spacing: .14em; text-transform: uppercase;
+    }
+    .navlinks a:hover { color: #e4d3a4; }
+    .hero {
+      width: min(1100px, 88%);
+      margin: auto;
+      padding: 85px 0 110px;
+      position: relative; z-index: 1;
+    }
+    .eyebrow {
+      color: #d6c18a; text-transform: uppercase; letter-spacing: .32em;
+      font-size: .72rem; font-weight: 700;
+    }
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(4rem, 12vw, 10rem);
+      line-height: .83; letter-spacing: -.075em;
+      font-weight: 500; margin: 28px 0 22px;
+    }
+    h1 span { color: #d8c18a; font-style: italic; }
+    .hero-sub {
+      color: rgba(255,255,255,.76); font-family: var(--serif);
+      font-size: clamp(1.1rem, 2vw, 1.5rem); font-style: italic;
+    }
+    .hero-bottom {
+      display: flex; align-items: end; justify-content: space-between;
+      gap: 30px; margin-top: 70px; flex-wrap: wrap;
+    }
+    .hero-note {
+      max-width: 390px; color: rgba(255,255,255,.67);
+      line-height: 1.8; font-size: .9rem;
+    }
+    .hero-mark {
+      color: rgba(255,255,255,.09); font-family: var(--serif);
+      font-size: clamp(5rem, 13vw, 12rem); line-height: .7;
+      letter-spacing: -.1em; white-space: nowrap;
+    }
+    .scroll {
+      color: #d6c18a; font-size: .68rem; letter-spacing: .25em;
+      text-transform: uppercase; margin-top: 40px;
+    }
+    main { width: min(1100px, 88%); margin: auto; }
+    section { padding: 95px 0; border-bottom: 1px solid var(--line); }
+    .section-kicker {
+      color: var(--gold); font-size: .68rem; letter-spacing: .25em;
+      text-transform: uppercase; font-weight: 700; margin-bottom: 14px;
+    }
+    h2 {
+      font-family: var(--serif); font-weight: 500;
+      font-size: clamp(2.5rem, 6vw, 5rem); letter-spacing: -.055em;
+      color: var(--green); margin: 0 0 34px;
+    }
+    .profile-grid {
+      display: grid; grid-template-columns: 1.1fr .9fr; gap: 55px; align-items: stretch;
+    }
+    .profile-panel {
+      background: var(--green); color: white; padding: clamp(28px, 5vw, 55px);
+      position: relative; overflow: hidden; min-height: 300px;
+    }
+    .profile-panel::after {
+      content: "YS"; position: absolute; right: 10px; bottom: -45px;
+      font-family: var(--serif); font-size: 13rem; color: rgba(255,255,255,.055);
+    }
+    .profile-panel .label {
+      color: #d6c18a; text-transform: uppercase; letter-spacing: .2em;
+      font-size: .68rem;
+    }
+    .nickname {
+      font-family: var(--serif); font-size: clamp(2.5rem, 5vw, 4.8rem);
+      line-height: .95; margin: 25px 0 18px; position: relative; z-index: 1;
+    }
+    .profile-panel p {
+      max-width: 360px; line-height: 1.8; color: rgba(255,255,255,.72);
+      position: relative; z-index: 1;
+    }
+    .stats {
+      display: grid; grid-template-columns: repeat(2, 1fr);
+      border-top: 1px solid var(--line); border-left: 1px solid var(--line);
+    }
+    .stat {
+      padding: 25px 22px; border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line); min-height: 125px;
+    }
+    .stat small {
+      display: block; color: var(--muted); letter-spacing: .16em;
+      text-transform: uppercase; font-size: .63rem; margin-bottom: 15px;
+    }
+    .stat strong {
+      color: var(--green); font-family: var(--serif);
+      font-size: clamp(1.5rem, 3vw, 2.2rem); font-weight: 500;
+    }
+    .pitch-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 55px; }
+    .pitch-copy { line-height: 1.9; color: var(--muted); max-width: 520px; }
+    .position-card {
+      background: var(--mint); border: 1px solid rgba(23,63,50,.1);
+      padding: 35px; display: flex; flex-direction: column; justify-content: space-between;
+      min-height: 270px;
+    }
+    .position-card .big {
+      color: var(--green); font-family: var(--serif);
+      font-size: clamp(3rem, 7vw, 6rem); line-height: .9;
+    }
+    .position-card .foot {
+      display: flex; justify-content: space-between; gap: 15px;
+      color: var(--muted); text-transform: uppercase; letter-spacing: .13em;
+      font-size: .65rem;
+    }
+    .relationship-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+    }
+    .relationship-card {
+      background: #fff; border: 1px solid var(--line);
+      padding: 27px; min-height: 155px;
+    }
+    .relationship-card small, .fact-card small {
+      color: var(--gold); text-transform: uppercase;
+      letter-spacing: .18em; font-size: .63rem; font-weight: 700;
+    }
+    .relationship-card h3 {
+      color: var(--green); font-family: var(--serif);
+      font-size: 1.55rem; font-weight: 500; margin: 18px 0 7px;
+    }
+    .relationship-card p {
+      color: var(--muted); font-size: .82rem; line-height: 1.6; margin: 0;
+    }
+    .fact-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px;
+    }
+    .fact-card {
+      background: #fff; border: 1px solid var(--line);
+      padding: 25px; min-height: 125px;
+    }
+    .fact-card strong {
+      display: block; color: var(--green); font-family: var(--serif);
+      font-size: clamp(1.25rem, 3vw, 1.8rem); font-weight: 500;
+      margin-top: 12px;
+    }
+    .music {
+      background: #edf1e9; padding: clamp(25px, 5vw, 48px);
+      border: 1px solid var(--line);
+      display: grid; grid-template-columns: auto 1fr; gap: 25px; align-items: center;
+    }
+    .album {
+      width: 112px; aspect-ratio: 1; background: var(--green);
+      display: grid; place-items: center; color: #e0ce9b;
+      font-family: var(--serif); font-size: 2.7rem; border: 5px solid white;
+      box-shadow: 0 8px 25px rgba(0,0,0,.1);
+    }
+    .track-label {
+      color: var(--gold); text-transform: uppercase; letter-spacing: .2em;
+      font-size: .62rem; font-weight: 700;
+    }
+    .track-title { font-family: var(--serif); font-size: 1.5rem; color: var(--green); margin: 8px 0 4px; }
+    .artist { color: var(--muted); font-size: .85rem; }
+    .controls { display: flex; gap: 12px; align-items: center; margin-top: 18px; flex-wrap: wrap; }
+    button {
+      border: 0; cursor: pointer; background: var(--green); color: white;
+      padding: 12px 20px; font: inherit; letter-spacing: .08em;
+      text-transform: uppercase; font-size: .68rem;
+    }
+    button:hover { background: var(--green-2); }
+    input[type="range"] { accent-color: var(--gold); cursor: pointer; }
+    #progress { width: min(260px, 42vw); }
+    #volume { width: 85px; }
+    .music-note { grid-column: 1 / -1; color: var(--muted); font-size: .76rem; line-height: 1.6; }
+    footer {
+      background: var(--green); color: rgba(255,255,255,.7);
+      padding: 35px 6%; display: flex; justify-content: space-between;
+      gap: 15px; flex-wrap: wrap; font-size: .7rem; letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    footer span { color: #d6c18a; }
+    @media (max-width: 720px) {
+      header { min-height: 80vh; }
+      nav { align-items: flex-start; gap: 20px; flex-direction: column; }
+      .navlinks { gap: 15px; }
+      .hero { padding: 75px 0; }
+      .hero-bottom { margin-top: 48px; }
+      .hero-mark { display: none; }
+      section { padding: 68px 0; }
+      .profile-grid, .pitch-grid { grid-template-columns: 1fr; gap: 25px; }
+      .relationship-grid { grid-template-columns: 1fr; }
+      .fact-grid { grid-template-columns: 1fr; }
+      .music { grid-template-columns: 1fr; }
+      .album { width: 90px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topline"></div>
+  <header id="home">
+    <nav>
+      <a class="brand" href="#home">YS / PLAYER DOSSIER</a>
+      <div class="navlinks">
+        <a href="#profile">Profile</a>
+        <a href="#pitch">Play style</a>
+        <a href="#relationships">Relationships</a>
+        <a href="#facts">Fun facts</a>
+        <a href="#soundtrack">Soundtrack</a>
+      </div>
+    </nav>
+    <div class="hero">
+      <div class="eyebrow">Striker · 2018 season · No. 09</div>
+      <h1>Yuki<br><span>Shirai</span></h1>
+      <div class="hero-sub">Genetic Apex</div>
+      <div class="hero-bottom">
+        <p class="hero-note">A player dossier dedicated to precision, instinct and the pursuit of the perfect finish.</p>
+        <div class="hero-mark" aria-hidden="true">09</div>
+      </div>
+      <div class="scroll">Scroll to explore &nbsp; ↓</div>
+    </div>
+  </header>
+
+  <main>
+    <section id="profile">
+      <div class="section-kicker">01 / Player profile</div>
+      <h2>The player file</h2>
+      <div class="profile-grid">
+        <div class="profile-panel">
+          <div class="label">Known as</div>
+          <div class="nickname">Genetic<br>Apex</div>
+          <p>Yuki Shirai — a striker whose name belongs on the pitch. This file records his player details for the 2018 setting.</p>
+        </div>
+        <div class="stats">
+          <div class="stat"><small>Full name</small><strong>Yuki Shirai</strong></div>
+          <div class="stat"><small>Age in 2018</small><strong>15</strong></div>
+          <div class="stat"><small>Birthday</small><strong>25 December</strong></div>
+          <div class="stat"><small>Position</small><strong>Striker</strong></div>
+          <div class="stat"><small>Height</small><strong>6'2"</strong></div>
+          <div class="stat"><small>Weight</small><strong>135 lbs</strong></div>
+          <div class="stat"><small>Nickname</small><strong>Genetic Apex</strong></div>
+          <div class="stat"><small>Setting</small><strong>2018</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pitch">
+      <div class="section-kicker">02 / Position</div>
+      <h2>Made for the front line.</h2>
+      <div class="pitch-grid">
+        <div>
+          <h3 style="font-family:var(--serif);color:var(--green);font-size:1.55rem;font-weight:500;margin:0 0 10px">Off-the-ball movement</h3>
+          <p class="pitch-copy">Yuki uses his speed, agility and acceleration to slip past defenders and make runs in behind, driving towards the goal.</p>
+          <h3 style="font-family:var(--serif);color:var(--green);font-size:1.55rem;font-weight:500;margin:30px 0 10px">Long shot</h3>
+          <p class="pitch-copy">Yuki possesses the ability to shoot with great power and accuracy from distance.</p>
+        </div>
+        <div class="position-card">
+          <div>
+            <div class="section-kicker">Primary position</div>
+            <div class="big">ST.</div>
+          </div>
+          <div class="foot"><span>Forward</span><span>Genetic Apex</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="relationships">
+      <div class="section-kicker">03 / Connections</div>
+      <h2>Relationships</h2>
+      <div class="relationship-grid">
+        <article class="relationship-card">
+          <small>Brother</small>
+          <h3>Shion Sone</h3>
+          <p>Yuki's brother.</p>
+        </article>
+        <article class="relationship-card">
+          <small>Mother</small>
+          <h3>Deceased</h3>
+          <p>Yuki's mother has passed away.</p>
+        </article>
+        <article class="relationship-card">
+          <small>Father</small>
+          <h3>Deceased</h3>
+          <p>Yuki's father has passed away.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="facts">
+      <div class="section-kicker">04 / Beyond the pitch</div>
+      <h2>Little details.</h2>
+      <div class="fact-grid">
+        <div class="fact-card"><small>Favourite colour</small><strong>Green</strong></div>
+        <div class="fact-card"><small>Favourite food</small><strong>Raspberry jelly</strong></div>
+        <div class="fact-card"><small>Dislikes</small><strong>Warm temperatures</strong></div>
+        <div class="fact-card"><small>Dislikes</small><strong>Hot drinks</strong></div>
+        <div class="fact-card"><small>Unusual habit</small><strong>Sleeps on the floor</strong></div>
+        <div class="fact-card"><small>Not a fan of</small><strong>Beds</strong></div>
+      </div>
+    </section>
+
+    <section id="soundtrack">
+      <div class="section-kicker">05 / Soundtrack</div>
+      <h2>Now playing.</h2>
+      <div class="music">
+        <div class="album" aria-hidden="true">YS</div>
+        <div>
+          <div class="track-label">Player soundtrack</div>
+          <div class="track-title">Do I Wanna Know?</div>
+          <div class="artist">Arctic Monkeys</div>
+          <div class="controls">
+            <button id="playBtn" type="button">▶ Play</button>
+            <input id="progress" type="range" min="0" max="100" value="0" aria-label="Track progress">
+            <label class="artist" id="timeLabel">0:00</label>
+            <label class="artist">Vol.</label>
+            <input id="volume" type="range" min="0" max="1" step="0.01" value="0.8" aria-label="Volume">
+          </div>
+        </div>
+        <p class="music-note">To enable playback, place a legally obtained audio file named <strong>do-i-wanna-know.mp3</strong> beside this HTML file. The website does not include the copyrighted recording.</p>
+      </div>
+      <audio id="audio" preload="metadata" src="do-i-wanna-know.mp3"></audio>
+    </section>
+  </main>
+
+  <footer>
+    <div>Yuki Shirai <span>·</span> Genetic Apex</div>
+    <div>Player dossier <span>·</span> 2018</div>
+  </footer>
+
+  <script>
+    const audio = document.getElementById('audio');
+    const playBtn = document.getElementById('playBtn');
+    const progress = document.getElementById('progress');
+    const volume = document.getElementById('volume');
+    const timeLabel = document.getElementById('timeLabel');
+
+    function formatTime(seconds) {
+      if (!Number.isFinite(seconds)) return '0:00';
+      const mins = Math.floor(seconds / 60);
+      const secs = Math.floor(seconds % 60).toString().padStart(2, '0');
+      return `${mins}:${secs}`;
+    }
+
+    playBtn.addEventListener('click', async () => {
+      if (audio.paused) {
+        try {
+          await audio.play();
+          playBtn.textContent = 'Ⅱ Pause';
+        } catch (error) {
+          playBtn.textContent = 'Audio file missing';
+        }
+      } else {
+        audio.pause();
+        playBtn.textContent = '▶ Play';
+      }
+    });
+
+    audio.addEventListener('play', () => playBtn.textContent = 'Ⅱ Pause');
+    audio.addEventListener('pause', () => playBtn.textContent = '▶ Play');
+    audio.addEventListener('timeupdate', () => {
+      if (audio.duration) progress.value = (audio.currentTime / audio.duration) * 100;
+      timeLabel.textContent = formatTime(audio.currentTime);
+    });
+    audio.addEventListener('ended', () => {
+      playBtn.textContent = '▶ Play';
+      progress.value = 0;
+    });
+    progress.addEventListener('input', () => {
+      if (audio.duration) audio.currentTime = (progress.value / 100) * audio.duration;
+    });
+    volume.addEventListener('input', () => audio.volume = Number(volume.value));
+    audio.volume = Number(volume.value);
+  </script>
+</body>
+</html>
